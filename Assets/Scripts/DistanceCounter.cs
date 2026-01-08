@@ -31,8 +31,8 @@ public class DistanceCounter : MonoBehaviour
 
     void UpdateText()
     {
-        distanceText.text = Mathf.FloorToInt(distance) + " points";
-        distanceText2.text = Mathf.FloorToInt(distance) + " points";
+        distanceText.text = Mathf.FloorToInt(distance).ToString();
+        distanceText2.text = Mathf.FloorToInt(distance).ToString();
     }
 
     // 🔴 Вызывать при стопе / конце игры

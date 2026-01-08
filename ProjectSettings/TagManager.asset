@@ -6,6 +6,8 @@ TagManager:
   tags:
   - Bad
   - Good
+  - GameOver
+  - Ball
   layers:
   - Default
   - TransparentFX

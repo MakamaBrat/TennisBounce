@@ -2,38 +2,31 @@ using UnityEngine;
 
 public class PlayerProg : MonoBehaviour
 {
-    public MenuTravel menuTravel;
-    public SnowflakeCounter snowCounter;
-    public DistanceCounter dis;
-    public AudioSource goodSound;
+   
+    public ScoreManager snowCounter;
+    public AudioSource ballsound;
     public AudioSource badSound;
-    private void OnCollisionEnter(Collision collision)
+ 
+    private void OnCollisionEnter2D(Collision2D collision)
     {
-        if(collision.gameObject.tag=="Bad")
+        if (collision.gameObject.tag == "Ball")
         {
-        
-            menuTravel.makeMenu(3);
-            Destroy(collision.gameObject);
+            ballsound.Play();
+            snowCounter.AddScore(1);
+
         }
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        
-            if (collision.gameObject.tag == "Bad")
-            {
-                badSound.Play();
-                dis.StopAndSaveBest();
-                menuTravel.makeMenu(3);
-                Destroy(collision.gameObject);
-            }
-
-        if (collision.gameObject.tag == "Good")
+        if (collision.gameObject.tag == "Ball")
         {
-            goodSound.Play();
-            snowCounter.AddSnowflakes(1);
-            Destroy(collision.gameObject);
+            ballsound.Play();
+            snowCounter.AddScore(1);
+
         }
+
+
 
     }
 }
